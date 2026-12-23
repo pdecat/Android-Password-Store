@@ -44,6 +44,10 @@ class ApplicationPlugin : Plugin<Project> {
 
       buildTypes {
         named("release") {
+          // Lets a self-built release live next to the official one: -PreleaseIdSuffix=.custom
+          project.providers.gradleProperty("releaseIdSuffix").orNull?.let {
+            applicationIdSuffix = it
+          }
           isMinifyEnabled = !minifySwitch.isPresent
           setProguardFiles(
             listOf(
